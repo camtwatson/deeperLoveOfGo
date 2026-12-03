@@ -13,8 +13,10 @@ type Book struct {
 	ID     string
 }
 
-func GetCatalog() map[string]Book {
-	return map[string]Book{
+type Catalog map[string]Book
+
+func GetCatalog() Catalog {
+	return Catalog{
 		"abc": {
 			Title:  "In the Company of Cheerful Ladies",
 			Author: "Alexander McCall Smith",
@@ -30,20 +32,20 @@ func GetCatalog() map[string]Book {
 	}
 }
 
-func BookToString(book Book) string {
+func (book Book) String() string {
 	result := fmt.Sprintf("%v by %v (copies: %v)", book.Title, book.Author, book.Copies)
 	return result
 }
 
-func GetAllBooks(catalog map[string]Book) []Book {
+func (catalog Catalog) GetAllBooks() []Book {
 	return slices.Collect(maps.Values(catalog))
 }
 
-func GetBook(catalog map[string]Book, id string) (Book, bool) {
+func (catalog Catalog) GetBook(id string) (Book, bool) {
 	book, ok := catalog[id]
 	return book, ok
 }
 
-func AddBook(catalog map[string]Book, book Book) {
+func (catalog Catalog) AddBook(book Book) {
 	catalog[book.ID] = book
 }

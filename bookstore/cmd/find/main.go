@@ -12,12 +12,12 @@ func main() {
 		fmt.Println("Usage: find <BOOK ID>")
 		return
 	}
-	
+
 	id := os.Args[1]
-	book, ok := books.GetBook(catalog, id)
+	book, ok := books.Catalog.GetBook(catalog, id)
 	if !ok {
 		fmt.Println("Sorry, I couldn't find that book in the catalog.")
 		return
 	}
-	fmt.Println(books.BookToString(book))
+	fmt.Println(book)
 }
